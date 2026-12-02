@@ -1,0 +1,20 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+
+<h1>Publications</h1>
+
+{% for publication in site.data.publications %}
+  <article class="publication" id="{{ publication.id }}" aria-labelledby="{{ publication.id }}-title">
+    <h2 class="publication__title" id="{{ publication.id }}-title">{{ publication.title | escape }}</h2>
+    <p class="publication__authors">{{ publication.authors | escape }}</p>
+    <p class="publication__venue">
+      {{ publication.presentation | escape }}, {{ publication.venue | escape }},
+      {{ publication.location | escape }}, <time datetime="{{ publication.date }}">{{ publication.date | date: "%B %-d, %Y" }}</time>.
+    </p>
+    <p class="publication__award"><span aria-hidden="true">🏆</span> {{ publication.award | escape }}</p>
+    {% include publication-links.html links=publication.links %}
+  </article>
+{% endfor %}

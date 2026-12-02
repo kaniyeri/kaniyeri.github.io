@@ -1,0 +1,16 @@
+- id: peweaver
+  short_title: PEWeaver
+  title: "PEWeaver: Enabling Agentic Hardware Optimization for Efficient Brain Implants using CHIA"
+  authors: Nikhil Kaniyeri, Dongning Ma, and Abdulrahman Mahmoud
+  presentation: CHIA Hackathon spotlight presentation
+  venue: A³ Workshop on Agentic Approaches to Architecture, co-located with MICRO 2026
+  location: Athens, Greece
+  date: "2026-11-01"
+  award: Honorable Mention and a $250 prize
+  links:
+    - label: OpenReview
+      url: https://openreview.net/forum?id=rp67zRdyaH
+    - label: Slides PDF
+      url: https://agentic-arch.org/assets/slides/peweaver-enabling-agentic-hardware-optimization-for-efficient-brain-implants-using-chia.pdf
+    - label: Workshop listing
+      url: https://agentic-arch.org/program.html#paper-peweaver-enabling-agentic-hardware-optimization-for-efficient-brain-implants-using-chia

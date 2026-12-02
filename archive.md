@@ -1,10 +1,17 @@
 ---
 layout: default
-title: Archive
+title: Writing
 ---
 
-## Blog Posts
+# Writing
 
-{% for post in site.posts %}
-  * {{ post.date | date_to_string }} &raquo; [ {{ post.title }} ]({{ post.url }})
-{% endfor %}
+<ul class="news-list">
+  {% for post in site.posts %}
+    {% unless post.url contains '/old/' %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+    {% endunless %}
+  {% endfor %}
+</ul>

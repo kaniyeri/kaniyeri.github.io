@@ -2,19 +2,46 @@
 layout: default
 title: Home
 ---
-<meta name="google-site-verification" content="FYTplumARdmMiKsXlCJAJOi05UrDC63tTbP-mDlTMts" />
-<div style="text-align: center">
-<img src="./assets/nikhil_picture.jpeg" width=100% alt="Photo taken by Advait of me standing in front of greenery. Background is blurry. I'm wearing a white hoodie.">
-</div>
 
-Hi, I am <span style="color:aqua;"> Nikhil Kaniyeri</span>, a GPU Architect at NVIDIA. <s style="color:grey;">a senior in the Electrical Engineering Department at IIT Bombay </s>. My research interests include Computer Architecture, Computer Graphics, Hardware Security and Acceleration.
+<section class="home-intro" aria-labelledby="home-title">
+  <div class="home-intro__copy">
+    <h1 id="home-title">Nikhil Kaniyeri</h1>
+    <p>Hi, I am <span class="home-intro__name"> Nikhil Kaniyeri</span>, a GPU Architect at NVIDIA. <s>a senior in the Electrical Engineering Department at IIT Bombay </s>. My research interests include Computer Architecture, Computer Graphics, Hardware Security and Acceleration.</p>
+    <p>Read my <a href="{{ '/archive/' | relative_url }}">blog</a>, or contact me by emailing <span class="home-intro__email">kaniyeri at pm dot me</span>.</p>
+  </div>
+  <img class="home-intro__photo" src="{{ '/assets/nikhil_picture.jpeg' | relative_url }}" alt="Photo taken by Advait of me standing in front of greenery. Background is blurry. I'm wearing a white hoodie.">
+</section>
 
+<section class="home-section" aria-labelledby="news-title">
+  <h2 id="news-title">News</h2>
+  <ul class="news-list">
+    {% assign peweaver = site.data.publications | where: "id", "peweaver" | first %}
+    <li>
+      <time datetime="{{ peweaver.date }}">{{ peweaver.date | date: "%b %Y" }}</time>
+      <div>
+        <p class="news-publication__summary"><span aria-hidden="true">🏆</span> <a href="{{ '/publications/' | relative_url }}#{{ peweaver.id }}">{{ peweaver.short_title | escape }}</a> received an {{ peweaver.award | downcase | escape }} at the A3 Workshop on Agentic Approaches to Architecture, MICRO 2026.</p>
+        {% include publication-links.html links=peweaver.links %}
+      </div>
+    </li>
 
+    {% assign shown_posts = 0 %}
+    {% for post in site.posts %}
+      {% unless post.url contains '/old/' %}
+        {% if shown_posts < 3 %}
+          <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </li>
+          {% assign shown_posts = shown_posts | plus: 1 %}
+        {% endif %}
+      {% endunless %}
+    {% endfor %}
+  </ul>
+  <p class="home-section__more"><a href="{{ '/archive/' | relative_url }}">All writing →</a></p>
+</section>
 
-Read my <a href="archive">blog</a>, or contact me by emailing <span style="color:yellow">kaniyeri at pm dot me</span>.
-
-<br><br><br>
-
-
-<hr><hr>
-<i>Maintaining your own blog is easy<span style="color: red;">^H^H^H^H</span> difficult.</i>
+<section class="home-section" aria-labelledby="personal-title">
+  <h2 id="personal-title">Personal</h2>
+  <p class="personal-teaser">Outside work, I like building small odd things, reverse-engineering games, playing music, and learning Chinese.</p>
+  <p class="home-section__more"><a href="{{ '/about/' | relative_url }}">More personal projects and hobbies →</a></p>
+</section>

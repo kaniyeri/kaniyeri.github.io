@@ -2,11 +2,28 @@
 //
 // Headings, body text, lists, and other misc typographic elements.
 
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader/newsreader-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader/newsreader-latin-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 h1, h2, h3, h4, h5, h6 {
   margin-bottom: .5rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   color: var(--heading-color);
+  letter-spacing: -0.01em;
 }
 
 h1 {
@@ -31,6 +48,11 @@ h4, h5, h6 {
 p {
   margin-top: 0;
   margin-bottom: 1rem;
+}
+
+time,
+.muted {
+  color: var(--muted-color);
 }
 
 ul, ol, dl {
