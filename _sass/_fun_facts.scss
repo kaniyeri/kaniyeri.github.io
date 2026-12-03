@@ -43,7 +43,27 @@
 }
 
 .personal-tabs {
+  gap: 0.55rem;
   margin: 1.25rem 0;
+
+  a {
+    padding: 0.65rem 1rem;
+    border: 1px solid #9a815d;
+    color: #463621;
+    background-color: #ebdfca;
+    font-weight: 650;
+  }
+
+  a:hover,
+  a:focus-visible {
+    background-color: #e4d2b5;
+  }
+
+  a[aria-selected="true"] {
+    border-color: #856642;
+    color: #352719;
+    background-color: #d7bf99;
+  }
 }
 
 .life-category[role="tabpanel"] {
